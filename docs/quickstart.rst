@@ -148,6 +148,8 @@ check the LVRA score and other features against your filter. You will get the ob
 
 
 
+.. _labels-and-what-they-mean:
+
 Labels and what they mean 
 --------------------------
 The LVRA scores the alerts in the following categories (all run from 0 to 1, and they overall sum to 1 for a given object):

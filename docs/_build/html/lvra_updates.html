@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" data-content_root="./">
+<head>
+    <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <title>LVRA User Updates &mdash; LVRA 0.1 documentation</title>
+    
+    <link rel="stylesheet" type="text/css" href="_static/dist/fontawesome.css" />
+      <link rel="stylesheet" type="text/css" href="_static/dist/theme.css?v=310cf088" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=bfcae8d8" />
+            <link rel="index" title="Index" href="genindex.html" />
+            <link rel="search" title="Search" href="search.html" />
+            <link rel="top" title="LVRA 0.1 documentation" href="#" />
+            <link rel="next" title="Pipeline Overview" href="pipeline.html" />
+            <link rel="prev" title="Quick Start" href="quickstart.html" />
+    </head>
+<body>
+    <script type="text/javascript" src="_static/dist/blocking.js"></script>
+    <header class="container-fluid bg-primary">
+        <a class="btn btn-sm btn-light skip-to-content-link" href="#main">Skip to content</a>
+        <div class="container-fluid">
+            <div class="navbar navbar-expand-lg navbar-dark font-weight-bold">
+                    <a href="https://lasairvras.github.io/lvra-doc/index.html"
+                        title="LVRA"
+                        class="logo navbar-brand"
+                    >
+                        <img src="_static/img/lvra.png" width="75" height="79" alt="LVRA"
+                            class="logo-img"
+                        />
+                        Lasair Virtual Research Assistants
+                    </a>
+                
+                
+                    <div class="collapse navbar-collapse justify-content-end">
+                        <ul class="navbar-nav">
+                            
+                                
+                                
+                                <li class="nav-item"><a class="nav-link"  href=" https://www.hfstevance.com/">hfstevance.com </a></li>
+                            
+                        </ul>
+                    </div>
+                
+                <button class="navbar-toggler btn btn-primary d-lg-none" type="button" data-toggle="collapse" data-target="#collapseSidebar" aria-expanded="false" aria-controls="collapseExample">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="sr-only">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-12 col-lg-3 sidebar-container">
+                <div id="collapseSidebar" class="collapse sticky-top d-lg-block pt-5 pr-lg-4">
+<div id="searchbox" class="searchbox mb-6 px-1" role="search">
+    <form id="search-form" action="search.html" autocomplete="off" method="get" role="search">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <div class="input-group-text border-right-0 bg-white py-3 pl-3 pr-2"><span class="fas fa-search"></span></div>
+            </div>
+            <input class="form-control py-3 pr-3 pl-1 h-100 border-left-0" type="search" name="q" placeholder="Search documentation" aria-label="Search documentation" id="searchinput" />
+        </div>
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+    </form>
+</div><div class="site-toc">
+    <nav class="toc mt-3" aria-label="Main menu">
+        <p class="caption" role="heading"><span class="caption-text">For Users</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">LVRA User Updates</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For Devs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pipeline.html">Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infra.html">Infrastructure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="r0b4devs.html">LVRA:r0b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lasair_dev.html">Dev environement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">Backup of the LVRA data on the Oxford database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tns.html">TNS Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Heloise's Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="speeddial.html">Speed Dial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="local_testing.html">Local Testing Procedure</a></li>
+</ul>
+
+    </nav>
+    <template data-toggle-item-template>
+        <button class="btn btn-sm btn-link toctree-expand" type="button">
+            <span class="sr-only">Toggle menu contents</span>
+        </button>
+    </template>
+</div>
+                    <div class="d-lg-none border-bottom">
+                        
+                    </div>
+                </div>
+            </aside>
+            <div class="col-12 col-lg-9 pt-5">
+                <header class="row align-items-baseline">
+                    <div class="col">
+                        <nav aria-label="breadcrumb">
+    <ol class="breadcrumb m-0 p-0 bg-transparent">
+        <li class="breadcrumb-item"><a href="index.html">Docs</a></li>
+        <li class="breadcrumb-item active" aria-current="page">LVRA User Updates</li>
+    </ol>
+</nav>
+                    </div>
+                    <div class="col-sm-12 col-lg-auto mt-3 mt-lg-3">
+                        <noscript>
+                            <p>JavaScript is required to toggle light/dark mode..</p>
+                        </noscript>
+                        <button id="wagtail-theme" class="btn btn-sm btn-light text-decoration-none" type="button">
+                            <span class="dark-only"><i class="fas fa-sun"></i> Light mode</span>
+                            <span class="light-only"><i class="fas fa-moon"></i> Dark mode</span>
+                        </button>
+    <a class="btn btn-sm btn-light text-decoration-none" href="https://github.com/LasairVRAs/lvra-doc/docs/lvra_updates.rst" rel="nofollow">
+        <span class="btn-icon"><span class="fab fa-github"></span></span>
+        <span class="btn-text">Edit on GitHub</span>
+    </a>
+    <a class="btn btn-sm btn-light text-decoration-none" href="_sources/lvra_updates.rst.txt" rel="nofollow">
+        <span class="btn-icon"><span class="fas fa-code"></span></span>
+        <span class="btn-text">View source</span>
+    </a>
+                        
+                    </div>
+                </header>
+                <div class="row" >
+                    <div class="col-12">
+                        <hr class="w-100 my-4">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-9 order-last order-lg-first rst-content">
+                        <main role="main" id="main">
+    <section id="lvra-user-updates">
+<h1>LVRA User Updates<a class="headerlink" href="#lvra-user-updates" title="Link to this heading">¶</a></h1>
+<p>This page summarises changes to the LVRA, how they can impact your filters, and what you can expect from them.
+I’ll make recommendations as to what thresholds to use but hopefully I’ll have given you the plots and numbers
+needed for you to make your own mind.</p>
+<section id="v0-2-2026-12-03">
+<h2>v0.2 (2026-12-03)<a class="headerlink" href="#v0-2-2026-12-03" title="Link to this heading">¶</a></h2>
+<p>First Round of Active Retraining!</p>
+<p>At <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">&gt;</span> <span class="pre">0.9</span></code>, <strong>v0.2 shows you half as many alerts as v0.1 (21% vs 41% of the bright stream) and purity goes from 44% to 71%</strong>. You also have less AGN contamination!</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The results here are ONLY valid for alerts that have had at least one source (in any filter) brighter than 22.5 mag!</p>
+</div>
+<section id="how-is-v0-2-different">
+<h3>How is v0.2 different?<a class="headerlink" href="#how-is-v0-2-different" title="Link to this heading">¶</a></h3>
+<p>More pure  means you don’t need to eyeball as many things!</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/v0p2_purity_recall_k.png"><img alt="_images/v0p2_purity_recall_k.png" src="_images/v0p2_purity_recall_k.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Objects are ranked by score, and the top fraction is what you would eyeball. Left: how much of what you look at is extragalactic (purity). Right: how much of the extragalactic population you have found (recall). The dotted line is what a random ranking would give.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The labels are described in <a class="reference internal" href="quickstart.html#labels-and-what-they-mean"><span class="std std-ref">the Quick Start</span></a>. Worth remembering:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unsure</span></code> means “I don’t even know if this is real”. Hence why I consider them contaminants</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">real</span></code> means real but not necessarily extragalactic, so it is a contaminant too.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/v0p2_contaminants_k.png"><img alt="_images/v0p2_contaminants_k.png" src="_images/v0p2_contaminants_k.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">What the top of the ranking is made of, at each depth. Green is what we want; everything above it is a contaminant. The x axis starts at 2% because the first few objects are too few to show a meaningful mix.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The main improvement with v0.2 is purity and <strong>fewer AGN contaminants</strong>.
+A couple of boguses creep-up in the v0.2 contaminants but I wonder if they’re not AGNs, as sole eyeballer
+I do my very best but sometimes I struggle to distinguish between an AGN and some crappy nuclear subtraction.</p>
+<p><strong>Importantly the extragalactic events more sharply stack at the top end of the queue</strong>.</p>
+</section>
+<section id="choosing-your-threshold">
+<h3>Choosing your threshold<a class="headerlink" href="#choosing-your-threshold" title="Link to this heading">¶</a></h3>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/v0p2_thresholds.png"><img alt="_images/v0p2_thresholds.png" src="_images/v0p2_thresholds.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">For each threshold: the bar height is how much of the stream you would see, and the colours show what it is made of.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>ALL THE NUMBERS!!</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>I would pick LVRA.classification &gt; 0.9 or 0.8.</p>
+</div>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Thresholds on <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>, out of 291 stream objects (56 extragalactic). The last four columns are object counts. No <code class="docutils literal notranslate"><span class="pre">mover</span></code> passes any threshold.</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.8%" />
+<col style="width: 10.6%" />
+<col style="width: 12.8%" />
+<col style="width: 10.6%" />
+<col style="width: 10.6%" />
+<col style="width: 10.6%" />
+<col style="width: 10.6%" />
+<col style="width: 10.6%" />
+<col style="width: 10.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Score &gt;</p></th>
+<th class="head stub"><p>Model</p></th>
+<th class="head"><p>% of stream</p></th>
+<th class="head"><p>Purity</p></th>
+<th class="head"><p>Recall</p></th>
+<th class="head"><p>real</p></th>
+<th class="head"><p>agn</p></th>
+<th class="head"><p>bogus</p></th>
+<th class="head"><p>unsure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>0.5</p></th>
+<th class="stub"><p>v0.1</p></th>
+<td><p>50%</p></td>
+<td><p>36%</p></td>
+<td><p>95%</p></td>
+<td><p>24</p></td>
+<td><p>39</p></td>
+<td><p>9</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>27%</p></td>
+<td><p>65%</p></td>
+<td><p>93%</p></td>
+<td><p>15</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.8</p></th>
+<th class="stub"><p>v0.1</p></th>
+<td><p>44%</p></td>
+<td><p>42%</p></td>
+<td><p>95%</p></td>
+<td><p>22</p></td>
+<td><p>30</p></td>
+<td><p>6</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>24%</p></td>
+<td><p>71%</p></td>
+<td><p>88%</p></td>
+<td><p>10</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.9</p></th>
+<th class="stub"><p>v0.1</p></th>
+<td><p>41%</p></td>
+<td><p>44%</p></td>
+<td><p>93%</p></td>
+<td><p>19</p></td>
+<td><p>27</p></td>
+<td><p>5</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>21%</p></td>
+<td><p>75%</p></td>
+<td><p>82%</p></td>
+<td><p>8</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.99</p></th>
+<th class="stub"><p>v0.1</p></th>
+<td><p>29%</p></td>
+<td><p>56%</p></td>
+<td><p>84%</p></td>
+<td><p>14</p></td>
+<td><p>14</p></td>
+<td><p>3</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>16%</p></td>
+<td><p>83%</p></td>
+<td><p>71%</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-was-v0-2-trained-and-test">
+<h3>How was v0.2 trained and test<a class="headerlink" href="#how-was-v0-2-trained-and-test" title="Link to this heading">¶</a></h3>
+<p>The first version (v0.1) was trained on a sub-sample of data (a <strong>seed</strong>) I collected between February and July.</p>
+<p>Over the last month I created an on-stream training and test set by eyeballing data every day. 30 objects/day for the test and 15 objects/day for the training set.
+The details of how I pick them, etc… will be in the paper (coming soon).</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/v0p2_training_labels.png"><img alt="_images/v0p2_training_labels.png" src="_images/v0p2_training_labels.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Training labels for v0.1 (seed) and v0.2 (seed + active learning). Pie area is proportional to the number of objects.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Training objects per label</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Label</p></th>
+<th class="head"><p>v0.1 (seed)</p></th>
+<th class="head"><p>v0.2 (seed + AL)</p></th>
+<th class="head"><p>Added</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>extragal</p></th>
+<td><p>133</p></td>
+<td><p>166</p></td>
+<td><p>+33</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>real</p></th>
+<td><p>271</p></td>
+<td><p>299</p></td>
+<td><p>+28</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>agn</p></th>
+<td><p>28</p></td>
+<td><p>70</p></td>
+<td><p>+42</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>bogus</p></th>
+<td><p>294</p></td>
+<td><p>338</p></td>
+<td><p>+44</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>mover</p></th>
+<td><p>48</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p><strong>Total</strong></p></th>
+<td><p><strong>774</strong></p></td>
+<td><p><strong>921</strong></p></td>
+<td><p><strong>+147</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>All the numbers on this page come from <strong>291 bright objects drawn blind from the Rubin stream, about 30 per night on nights 2026-11-04 to 2026-11-13</strong>,
+then eyeballed. 56 of them are extragalactic. Objects I labelled <code class="docutils literal notranslate"><span class="pre">unsure</span></code> count as contaminants because I wouldn’t trigger VLT on them.</p>
+</section>
+<section id="what-if-i-prefer-the-old-model">
+<h3>“What if I prefer the old model?”<a class="headerlink" href="#what-if-i-prefer-the-old-model" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code> score now comes from v0.2. Every model still running is in the annotator dictionary:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">champion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>The new model. Its <code class="docutils literal notranslate"><span class="pre">extragal</span></code> score is <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">challenger</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2-random</span></code></p></td>
+<td><p>This one is for me… don’t worry about it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">retired</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td><p><strong>The previous champion, still scored, if you want to use it</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>If you prefer the previous model, you can keep filtering on it e.g:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="c1">-- WHERE block</span>
+<span class="n">JSON_EXTRACT</span><span class="p">(</span><span class="n">LVRA</span><span class="p">.</span><span class="n">classdict</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;$.retired.extragal&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="what-s-next">
+<h2>What’s Next?<a class="headerlink" href="#what-s-next" title="Link to this heading">¶</a></h2>
+<p>A new round of retraining! I will gather more training and test data in the next 2 to 3 weeks and retrain again.</p>
+<p>Will keep doing that until improvements taper-off.</p>
+</section>
+</section>
+
+</main>
+                        <nav aria-label="Page navigation" class="py-4 my-5 clearfix font-weight-bold border-top">
+    <a class="float-left" href="quickstart.html" title="Previous">
+        <span aria-hidden="true">←&nbsp;</span>Quick Start
+    </a>
+    <a class="float-right" href="pipeline.html" title="Next">
+        Pipeline Overview <span aria-hidden="true">&nbsp;→</span>
+    </a>
+</nav>
+                    </div>
+                    
+                    <nav class="col-12 col-lg-3 pb-4">
+                        <div class="sticky-top toc page-toc" aria-labelledby="page-toc-heading">
+                            <p class="font-weight-bold" id="page-toc-heading">Page contents</p>
+                            <ul>
+<li><a class="reference internal" href="#">LVRA User Updates</a><ul>
+<li><a class="reference internal" href="#v0-2-2026-12-03">v0.2 (2026-12-03)</a><ul>
+<li><a class="reference internal" href="#how-is-v0-2-different">How is v0.2 different?</a></li>
+<li><a class="reference internal" href="#choosing-your-threshold">Choosing your threshold</a></li>
+<li><a class="reference internal" href="#how-was-v0-2-trained-and-test">How was v0.2 trained and test</a></li>
+<li><a class="reference internal" href="#what-if-i-prefer-the-old-model">“What if I prefer the old model?”</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-s-next">What’s Next?</a></li>
+</ul>
+</li>
+</ul>
+
+                        </div>
+                    </nav>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="container-fluid bg-primary text-light">
+        <div class="container">
+            <div class="row">
+        <div class="col p-4">
+            
+                <nav aria-label="Footer">
+                    <ul class="nav justify-content-center mb-2">
+                        
+                            
+                            
+                            <li class="nav-item"><a class="nav-link text-light"  href="mailto:hfstevance@gmail.com">hfstevance@gmail.com </a></li>
+                        
+                    </ul>
+                </nav>
+            
+            <div class="text-center">
+                    &copy; Copyright 2026, Heloise F. Stevance
+            </div>
+            <div class="text-center text-white-50 font-italic mt-3">
+                <small>Last updated: Dec 03, 2026</small>
+            </div>
+        </div>
+    </div>
+        </div>
+    </footer>
+        <script src="_static/documentation_options.js?v=2709fde1"></script>
+        <script src="_static/doctools.js?v=9bcbadda"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+        <script type="text/javascript" src="_static/dist/theme.js"></script>
+        <script type="text/javascript" src="_static/dist/vendor.js"></script>
+        <script type="text/javascript" src="_static/searchtools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function() { Search.loadIndex("searchindex.js"); });
+        </script>
+        <script type="text/javascript" id="searchindexloader"></script>
+    </body>
+</html>

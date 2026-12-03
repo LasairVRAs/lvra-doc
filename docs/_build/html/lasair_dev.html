@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" data-content_root="./">
+<head>
+    <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <title>Dev environement &mdash; LVRA 0.1 documentation</title>
+    
+    <link rel="stylesheet" type="text/css" href="_static/dist/fontawesome.css" />
+      <link rel="stylesheet" type="text/css" href="_static/dist/theme.css?v=310cf088" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=bfcae8d8" />
+            <link rel="index" title="Index" href="genindex.html" />
+            <link rel="search" title="Search" href="search.html" />
+            <link rel="top" title="LVRA 0.1 documentation" href="#" />
+            <link rel="next" title="Backup of the LVRA data on the Oxford database" href="backup.html" />
+            <link rel="prev" title="LVRA:r0b" href="r0b4devs.html" />
+    </head>
+<body>
+    <script type="text/javascript" src="_static/dist/blocking.js"></script>
+    <header class="container-fluid bg-primary">
+        <a class="btn btn-sm btn-light skip-to-content-link" href="#main">Skip to content</a>
+        <div class="container-fluid">
+            <div class="navbar navbar-expand-lg navbar-dark font-weight-bold">
+                    <a href="https://lasairvras.github.io/lvra-doc/index.html"
+                        title="LVRA"
+                        class="logo navbar-brand"
+                    >
+                        <img src="_static/img/lvra.png" width="75" height="79" alt="LVRA"
+                            class="logo-img"
+                        />
+                        Lasair Virtual Research Assistants
+                    </a>
+                
+                
+                    <div class="collapse navbar-collapse justify-content-end">
+                        <ul class="navbar-nav">
+                            
+                                
+                                
+                                <li class="nav-item"><a class="nav-link"  href=" https://www.hfstevance.com/">hfstevance.com </a></li>
+                            
+                        </ul>
+                    </div>
+                
+                <button class="navbar-toggler btn btn-primary d-lg-none" type="button" data-toggle="collapse" data-target="#collapseSidebar" aria-expanded="false" aria-controls="collapseExample">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="sr-only">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-12 col-lg-3 sidebar-container">
+                <div id="collapseSidebar" class="collapse sticky-top d-lg-block pt-5 pr-lg-4">
+<div id="searchbox" class="searchbox mb-6 px-1" role="search">
+    <form id="search-form" action="search.html" autocomplete="off" method="get" role="search">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <div class="input-group-text border-right-0 bg-white py-3 pl-3 pr-2"><span class="fas fa-search"></span></div>
+            </div>
+            <input class="form-control py-3 pr-3 pl-1 h-100 border-left-0" type="search" name="q" placeholder="Search documentation" aria-label="Search documentation" id="searchinput" />
+        </div>
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+    </form>
+</div><div class="site-toc">
+    <nav class="toc mt-3" aria-label="Main menu">
+        <p class="caption" role="heading"><span class="caption-text">For Users</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lvra_updates.html">LVRA Updates</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For Devs</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="pipeline.html">Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infra.html">Infrastructure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="r0b4devs.html">LVRA:r0b</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Dev environement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">Backup of the LVRA data on the Oxford database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tns.html">TNS Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Heloise's Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="speeddial.html">Speed Dial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="local_testing.html">Local Testing Procedure</a></li>
+</ul>
+
+    </nav>
+    <template data-toggle-item-template>
+        <button class="btn btn-sm btn-link toctree-expand" type="button">
+            <span class="sr-only">Toggle menu contents</span>
+        </button>
+    </template>
+</div>
+                    <div class="d-lg-none border-bottom">
+                        
+                    </div>
+                </div>
+            </aside>
+            <div class="col-12 col-lg-9 pt-5">
+                <header class="row align-items-baseline">
+                    <div class="col">
+                        <nav aria-label="breadcrumb">
+    <ol class="breadcrumb m-0 p-0 bg-transparent">
+        <li class="breadcrumb-item"><a href="index.html">Docs</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Dev environement</li>
+    </ol>
+</nav>
+                    </div>
+                    <div class="col-sm-12 col-lg-auto mt-3 mt-lg-3">
+                        <noscript>
+                            <p>JavaScript is required to toggle light/dark mode..</p>
+                        </noscript>
+                        <button id="wagtail-theme" class="btn btn-sm btn-light text-decoration-none" type="button">
+                            <span class="dark-only"><i class="fas fa-sun"></i> Light mode</span>
+                            <span class="light-only"><i class="fas fa-moon"></i> Dark mode</span>
+                        </button>
+    <a class="btn btn-sm btn-light text-decoration-none" href="https://github.com/LasairVRAs/lvra-doc/docs/lasair_dev.rst" rel="nofollow">
+        <span class="btn-icon"><span class="fab fa-github"></span></span>
+        <span class="btn-text">Edit on GitHub</span>
+    </a>
+    <a class="btn btn-sm btn-light text-decoration-none" href="_sources/lasair_dev.rst.txt" rel="nofollow">
+        <span class="btn-icon"><span class="fas fa-code"></span></span>
+        <span class="btn-text">View source</span>
+    </a>
+                        
+                    </div>
+                </header>
+                <div class="row" >
+                    <div class="col-12">
+                        <hr class="w-100 my-4">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-9 order-last order-lg-first rst-content">
+                        <main role="main" id="main">
+    <section id="dev-environement">
+<h1>Dev environement<a class="headerlink" href="#dev-environement" title="Link to this heading">¶</a></h1>
+<section id="making-a-fresh-dirctory">
+<h2>Making a fresh dirctory<a class="headerlink" href="#making-a-fresh-dirctory" title="Link to this heading">¶</a></h2>
+<p><strong>Remote Oxford Server</strong>: Made new directory under <code class="docutils literal notranslate"><span class="pre">./data/lvra_dev</span></code> (actually a symlink placed in storage).
+Made a file to create the directory structure and the database tables. It is different from the
+local testing file because I’m not recreating the full LasairOxford severver directory base
+<code class="docutils literal notranslate"><span class="pre">code</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> or copying the bash scripts under that code base. It already exists here as is.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env bash</span>
+
+<span class="nv">years_arr</span><span class="o">=(</span><span class="m">2026</span>
+<span class="w">    </span><span class="m">2027</span>
+<span class="w">    </span><span class="m">2028</span>
+<span class="w">    </span><span class="m">2029</span>
+<span class="w">    </span><span class="m">2030</span>
+<span class="w">    </span><span class="m">2031</span>
+<span class="w">    </span><span class="m">2032</span>
+<span class="w">    </span><span class="m">2033</span>
+<span class="w">    </span><span class="m">2034</span>
+<span class="w">    </span><span class="m">2035</span>
+<span class="o">)</span>
+
+<span class="nv">today</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+<span class="s2">&quot;%Y%m%d&quot;</span><span class="k">)</span>
+<span class="nv">today_year</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+<span class="s2">&quot;%Y&quot;</span><span class="k">)</span>
+
+<span class="c1">#mkdir -p &quot;test_$today&quot;</span>
+
+<span class="c1">#cd &quot;test_$today&quot;</span>
+
+<span class="c1">#mkdir -p data/lvra</span>
+<span class="c1">#mkdir -p code</span>
+
+<span class="nb">cd</span><span class="w"> </span><span class="nv">$LVRA_DATA_ROOT_DEV</span>
+
+<span class="nv">work_dir</span><span class="o">=</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>JSON
+mkdir<span class="w"> </span>-p<span class="w"> </span>csv
+mkdir<span class="w"> </span>-p<span class="w"> </span>logs
+mkdir<span class="w"> </span>-p<span class="w"> </span>db
+
+
+<span class="k">for</span><span class="w"> </span>dir<span class="w"> </span><span class="k">in</span><span class="w"> </span>JSON<span class="w"> </span>csv<span class="w"> </span>logs<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>year<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">years_arr</span><span class="p">[@]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work_dir</span><span class="s2">/</span><span class="nv">$dir</span><span class="s2">/</span><span class="nv">$year</span><span class="s2">&quot;</span>
+<span class="w">        </span><span class="k">done</span>
+
+<span class="w">    </span>mkdir<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work_dir</span><span class="s2">/</span><span class="nv">$dir</span><span class="s2">/</span><span class="nv">$today_year</span><span class="s2">/</span><span class="nv">$today</span><span class="s2">&quot;</span>
+
+
+<span class="k">done</span>
+
+<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work_dir</span><span class="s2">/db&quot;</span>
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>log_schema.sql<span class="w"> </span><span class="s">&lt;&lt;&#39;SQL&#39;</span>
+<span class="s">CREATE TABLE feature_making (</span>
+<span class="s">    stem TEXT PRIMARY KEY,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp,</span>
+<span class="s">    r0b INTEGER</span>
+<span class="s">);</span>
+<span class="s">CREATE TABLE annotating (</span>
+<span class="s">    stem TEXT PRIMARY KEY,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp,</span>
+<span class="s">    r0b INTEGER</span>
+<span class="s">);</span>
+<span class="s">CREATE TABLE diaobjid_stems (</span>
+<span class="s">    diaObjectId INTEGER PRIMARY KEY,</span>
+<span class="s">    stem TEXT NOT NULL,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp</span>
+<span class="s">);</span>
+<span class="s">CREATE TABLE provenance (</span>
+<span class="s">    ID INTEGER PRIMARY KEY,</span>
+<span class="s">    diaObjectId INTEGER,</span>
+<span class="s">    diaSourceId INTEGER,</span>
+<span class="s">    stem TEXT,</span>
+<span class="s">    score REAL,</span>
+<span class="s">    model_name TEXT,</span>
+<span class="s">    model_version TEXT,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp</span>
+<span class="s">);</span>
+<span class="s">CREATE TABLE threshold_flags_provenance(</span>
+<span class="s">    ID INTEGER PRIMARY KEY,</span>
+<span class="s">    diaObjectId INTEGER,</span>
+<span class="s">    diaSourceId INTEGER,</span>
+<span class="s">    stem TEXT,</span>
+<span class="s">    n_gt22 INTEGER,</span>
+<span class="s">    n_gt21 INTEGER,</span>
+<span class="s">    n_gt20 INTEGER,</span>
+<span class="s">    n_gt19 INTEGER,</span>
+<span class="s">    n_gt18 INTEGER,</span>
+<span class="s">    brighter22 INTEGER,</span>
+<span class="s">    brighter21 INTEGER,</span>
+<span class="s">    brighter20 INTEGER,</span>
+<span class="s">    brighter19 INTEGER,</span>
+<span class="s">    brighter18 INTEGER,</span>
+<span class="s">    first22 INTEGER,</span>
+<span class="s">    first21 INTEGER,</span>
+<span class="s">    first20 INTEGER,</span>
+<span class="s">    first19 INTEGER,</span>
+<span class="s">    first18 INTEGER,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp</span>
+<span class="s">);</span>
+<span class="s">CREATE TABLE predict (</span>
+<span class="s">    stem TEXT PRIMARY KEY,</span>
+<span class="s">    timestamp TEXT NOT NULL DEFAULT current_timestamp,</span>
+<span class="s">    r0b INTEGER</span>
+<span class="s">);</span>
+<span class="s">SQL</span>
+
+sqlite3<span class="w"> </span>log.db<span class="w"> </span>&lt;<span class="w"> </span>log_schema.sql
+</pre></div>
+</div>
+</section>
+<section id="check-list">
+<h2>Check-list<a class="headerlink" href="#check-list" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Comment out the cron job</p></li>
+<li><p>Make fresh dev branch from <code class="docutils literal notranslate"><span class="pre">main</span></code></p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">public_settings.yml</span></code> to point to the lasair dev server</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">r0b_config.yml</span></code> so topic out points to dev annotator (and ammend any other relevant settings)</p></li>
+<li><p>MAKE SURE YOUR <code class="docutils literal notranslate"><span class="pre">lasair83_lvra_feed_full</span></code> is the same as the one on prod so we are ingesting same alerts in same format</p></li>
+<li><p>Do what you need to do</p></li>
+<li><p><strong>CHECKOUT MAIN AND TURN OUT THE CRON JOB AGAIN</strong></p></li>
+</ol>
+</section>
+</section>
+
+</main>
+                        <nav aria-label="Page navigation" class="py-4 my-5 clearfix font-weight-bold border-top">
+    <a class="float-left" href="r0b4devs.html" title="Previous">
+        <span aria-hidden="true">←&nbsp;</span>LVRA:r0b
+    </a>
+    <a class="float-right" href="backup.html" title="Next">
+        Backup of the LVRA data on the Oxford database <span aria-hidden="true">&nbsp;→</span>
+    </a>
+</nav>
+                    </div>
+                    
+                    <nav class="col-12 col-lg-3 pb-4">
+                        <div class="sticky-top toc page-toc" aria-labelledby="page-toc-heading">
+                            <p class="font-weight-bold" id="page-toc-heading">Page contents</p>
+                            <ul>
+<li><a class="reference internal" href="#">Dev environement</a><ul>
+<li><a class="reference internal" href="#making-a-fresh-dirctory">Making a fresh dirctory</a></li>
+<li><a class="reference internal" href="#check-list">Check-list</a></li>
+</ul>
+</li>
+</ul>
+
+                        </div>
+                    </nav>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="container-fluid bg-primary text-light">
+        <div class="container">
+            <div class="row">
+        <div class="col p-4">
+            
+                <nav aria-label="Footer">
+                    <ul class="nav justify-content-center mb-2">
+                        
+                            
+                            
+                            <li class="nav-item"><a class="nav-link text-light"  href="mailto:hfstevance@gmail.com">hfstevance@gmail.com </a></li>
+                        
+                    </ul>
+                </nav>
+            
+            <div class="text-center">
+                    &copy; Copyright 2026, Heloise F. Stevance
+            </div>
+            <div class="text-center text-white-50 font-italic mt-3">
+                <small>Last updated: Dec 03, 2026</small>
+            </div>
+        </div>
+    </div>
+        </div>
+    </footer>
+        <script src="_static/documentation_options.js?v=2709fde1"></script>
+        <script src="_static/doctools.js?v=9bcbadda"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+        <script type="text/javascript" src="_static/dist/theme.js"></script>
+        <script type="text/javascript" src="_static/dist/vendor.js"></script>
+        <script type="text/javascript" src="_static/searchtools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function() { Search.loadIndex("searchindex.js"); });
+        </script>
+        <script type="text/javascript" id="searchindexloader"></script>
+    </body>
+</html>
