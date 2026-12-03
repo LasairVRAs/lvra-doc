@@ -163,6 +163,10 @@ The first version (v0.1) was trained on a sub-sample of data (a **seed**) I coll
 Over the last month I created an on-stream training and test set by eyeballing data every day. 30 objects/day for the test and 15 objects/day for the training set. 
 The details of how I pick them, etc... will be in the paper (coming soon). 
 
+.. important::
+  The filter I use as input takes in **pretty much anything**. SN, NT, ORPHAN, or UNCLEAR and has at least 2 detections. 
+  Numbers will vary for your specific filters. 
+
 .. figure:: _static/img/lvra-updates/v0p2_training_labels.png
     :width: 85%
     :align: center
