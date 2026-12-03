@@ -27,6 +27,7 @@ Table of Contents
    :caption: For Users
 
    quickstart
+   lvra_updates
 
 .. toctree::
    :maxdepth: 3
