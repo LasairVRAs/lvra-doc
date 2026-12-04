@@ -11,7 +11,7 @@ v0.2 (2026-12-03)
 
 First Round of Active Retraining!
 
-At ``score > 0.9``, **v0.2 shows you half as many alerts as v0.1 (21% vs 41% of the bright stream) and purity goes from 44% to 71%**. You also have less AGN contamination!
+At ``score > 0.9``, **v0.2 shows you half as many alerts as v0.1 (21% vs 41% of the bright stream) and purity goes from 44% to 75%**. You also have less AGN contamination!
 
 
 .. warning::
