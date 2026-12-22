@@ -69,7 +69,7 @@
     </form>
 </div><div class="site-toc">
     <nav class="toc mt-3" aria-label="Main menu">
-        <p class="caption" role="heading"><span class="caption-text">For Users</span></p>
+        <p class="caption" role="heading"><span class="caption-text">User Updates</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">LVRA User Updates</a></li>
@@ -143,22 +143,34 @@
 <p>This page summarises changes to the LVRA, how they can impact your filters, and what you can expect from them.
 I’ll make recommendations as to what thresholds to use but hopefully I’ll have given you the plots and numbers
 needed for you to make your own mind.</p>
-<section id="v0-2-2026-12-03">
-<h2>v0.2 (2026-12-03)<a class="headerlink" href="#v0-2-2026-12-03" title="Link to this heading">¶</a></h2>
-<p>First Round of Active Retraining!</p>
-<p>At <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">&gt;</span> <span class="pre">0.9</span></code>, <strong>v0.2 shows you half as many alerts as v0.1 (21% vs 41% of the bright stream) and purity goes from 44% to 71%</strong>. You also have less AGN contamination!</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The results here are ONLY valid for alerts that have had at least one source (in any filter) brighter than 22.5 mag!</p>
+<hr class="docutils" />
+<section id="v0-3-2026-12-22">
+<h2>v0.3 (2026-12-22)<a class="headerlink" href="#v0-3-2026-12-22" title="Link to this heading">¶</a></h2>
+<section id="why-i-retrained-movers">
+<h3>Why I retrained: Movers<a class="headerlink" href="#why-i-retrained-movers" title="Link to this heading">¶</a></h3>
+<p>Over the last week or so the Rubin stream has changed somewhat, with more movers making it downstream.
+<strong>This is in part due to changes upstream</strong>, done to the trailed source code.
+Based on internal communications between the broker and Rubin teams, the exact nature of the new apparent movers is not entierly certain,
+some may be a different type of bogus (why they started to appear recently, I do not know.), some may be low earth orbit objects.
+Some were known movers that had not been tagged properly, but normally that should not recur as it was due to a bug of the new code that was patched.
+(see for example this <a class="reference external" href="https://lasair.lsst.ac.uk/objects/171352353519173639/">bright one</a>).</p>
+<p><strong>Responding quickly to a changing stream is exactly why the LVRA was designed this way!</strong> (whether it be for internal or external reasons).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Key Take Away</strong>: At <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">&gt;</span> <span class="pre">0.8</span></code>, <strong>v0.3 shows you less of the stream than v0.2 (18% vs 21%), purity goes from 56% to 70% and recall from 84% to 89%</strong>.
+Most of the gain is the movers: at 0.8, v0.2 let 6 movers through, v0.3 only 1.</p>
 </div>
-<section id="how-is-v0-2-different">
-<h3>How is v0.2 different?<a class="headerlink" href="#how-is-v0-2-different" title="Link to this heading">¶</a></h3>
-<p>More pure  means you don’t need to eyeball as many things!</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="_images/v0p2_purity_recall_k.png"><img alt="_images/v0p2_purity_recall_k.png" src="_images/v0p2_purity_recall_k.png" style="width: 100%;" />
+<p>In the v0.2 update I state the results are only valid for alerts that have had at least one source (in any filter) brighter than 22.5 mag.
+That is true of the plots. That being said when I eyeball I go down to 23rd mag; I get more contaminants but it’s currently not so bad.</p>
+</section>
+<section id="how-is-v0-3-different">
+<h3>How is v0.3 different?<a class="headerlink" href="#how-is-v0-3-different" title="Link to this heading">¶</a></h3>
+<p>Mostly it’s the purity at the top of the list - this is due to the movers being correctly given low Extragalactic scores in the v0.3.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="_images/v0p3_purity_recall_k.png"><img alt="_images/v0p3_purity_recall_k.png" src="_images/v0p3_purity_recall_k.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Objects are ranked by score, and the top fraction is what you would eyeball. Left: how much of what you look at is extragalactic (purity). Right: how much of the extragalactic population you have found (recall). The dotted line is what a random ranking would give.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-text">Objects are ranked by score, and the top fraction is what you would eyeball. Left: how much of what you look at is extragalactic (purity). Right: how much of the extragalactic population you have found (recall). The dotted line is what a random ranking would give.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The labels are described in <a class="reference internal" href="quickstart.html#labels-and-what-they-mean"><span class="std std-ref">the Quick Start</span></a>. Worth remembering:</p>
@@ -166,11 +178,303 @@ needed for you to make your own mind.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">unsure</span></code> means “I don’t even know if this is real”. Hence why I consider them contaminants</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">real</span></code> means real but not necessarily extragalactic, so it is a contaminant too.</p></li>
 </ul>
-<figure class="align-center" id="id2">
+<p>The plot below shows the <strong>cummulative</strong> composition of your list, so at any given postion, say 0.1 for the top 10% of the list, you can read off
+the y-axis the values: around 85% extragalactic, 10% real and 5% AGNs, give or take.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The plot below is <strong>cumulative</strong> so the fact that there is extragalactic tail at the bottom end of the plot (x=1) doesn’t mean there are extragalactic transients at the bottom of the list!</p>
+</div>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/v0p3_contaminants_k.png"><img alt="_images/v0p3_contaminants_k.png" src="_images/v0p3_contaminants_k.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">What the top of the ranking is made of, at each depth. Green is what we want; everything above it is a contaminant. The x axis starts at 2% because the first few objects are too few to show a meaningful mix.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The main improvement with v0.3 is <strong>fewer movers</strong> near the top of the list, and a little less AGN.</p>
+</section>
+<section id="choosing-your-threshold">
+<h3>Choosing your threshold<a class="headerlink" href="#choosing-your-threshold" title="Link to this heading">¶</a></h3>
+<p>LVRA v0.3 is <strong>more polarised</strong>, meaning that there is little difference between 0.9 and 0.8.</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="_images/v0p3_thresholds.png"><img alt="_images/v0p3_thresholds.png" src="_images/v0p3_thresholds.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">For each threshold: the bar height is how much of the stream you would see, and the colours show what it is made of.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>To <strong>maximise purity</strong> go for <code class="docutils literal notranslate"><span class="pre">&gt;0.99</span></code></p></li>
+<li><p>For a <strong>good balance</strong> of completeness and purity go for <code class="docutils literal notranslate"><span class="pre">&gt;0.8</span></code></p></li>
+</ul>
+</div>
+<p>All the numbers below.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The filter I use as input takes in <strong>pretty much anything</strong>. SN, NT, ORPHAN, or UNCLEAR and has at least 2 detections.
+<strong>Numbers will vary for your specific filters.</strong></p>
+</div>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Thresholds on <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>, out of 262 stream objects (37 extragalactic). The last five columns are object counts.</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.1%" />
+<col style="width: 10.1%" />
+<col style="width: 12.1%" />
+<col style="width: 10.1%" />
+<col style="width: 10.1%" />
+<col style="width: 9.1%" />
+<col style="width: 9.1%" />
+<col style="width: 9.1%" />
+<col style="width: 9.1%" />
+<col style="width: 9.1%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Score &gt;</p></th>
+<th class="head stub"><p>Model</p></th>
+<th class="head"><p>% of stream</p></th>
+<th class="head"><p>Purity</p></th>
+<th class="head"><p>Recall</p></th>
+<th class="head"><p>real</p></th>
+<th class="head"><p>agn</p></th>
+<th class="head"><p>bogus</p></th>
+<th class="head"><p>mover</p></th>
+<th class="head"><p>unsure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>0.5</p></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>24%</p></td>
+<td><p>51%</p></td>
+<td><p>86%</p></td>
+<td><p>9</p></td>
+<td><p>6</p></td>
+<td><p>4</p></td>
+<td><p>9</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.3</p></th>
+<td><p>21%</p></td>
+<td><p>62%</p></td>
+<td><p>92%</p></td>
+<td><p>10</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.8</p></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>21%</p></td>
+<td><p>56%</p></td>
+<td><p>84%</p></td>
+<td><p>8</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+<td><p>6</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.3</p></th>
+<td><p>18%</p></td>
+<td><p>70%</p></td>
+<td><p>89%</p></td>
+<td><p>8</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.9</p></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>18%</p></td>
+<td><p>62%</p></td>
+<td><p>81%</p></td>
+<td><p>7</p></td>
+<td><p>5</p></td>
+<td><p>1</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.3</p></th>
+<td><p>16%</p></td>
+<td><p>69%</p></td>
+<td><p>78%</p></td>
+<td><p>8</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>0.99</p></th>
+<th class="stub"><p>v0.2</p></th>
+<td><p>11%</p></td>
+<td><p>70%</p></td>
+<td><p>57%</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"></th>
+<th class="stub"><p>v0.3</p></th>
+<td><p>10%</p></td>
+<td><p>85%</p></td>
+<td><p>59%</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-was-v0-3-trained-and-tested">
+<h3>How was v0.3 trained and tested<a class="headerlink" href="#how-was-v0-3-trained-and-tested" title="Link to this heading">¶</a></h3>
+<p>v0.2 was trained on the seed and the first round of on-stream eyeballing.
+For v0.3 I did the same on the stream from 2026-12-05 to 2026-12-19: about 30 objects/night for the test set, plus the training picks.</p>
+<p>Three things changed in the training:</p>
+<ul class="simple">
+<li><p><strong>Each object counts only once.</strong> Objects with many detections (e.g. in the deep drilling fields) no longer weigh more than objects with few.</p></li>
+<li><p>One object (<a class="reference external" href="https://lasair.lsst.ac.uk/objects/313871013236965412/">2026bbz</a>) I had labelled extragalactic turned out to be an AGN, at least that’s what it looks like to me.</p></li>
+<li><p><strong>The fraction of movers!</strong> It’s gone up from 5 to 8%.</p></li>
+</ul>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="_images/v0p3_training_labels.png"><img alt="_images/v0p3_training_labels.png" src="_images/v0p3_training_labels.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Training labels for v0.2 and v0.3. Pie area is proportional to the number of objects.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-text">Training objects per label</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Label</p></th>
+<th class="head"><p>v0.2</p></th>
+<th class="head"><p>v0.3</p></th>
+<th class="head"><p>Added</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>extragal</p></th>
+<td><p>164</p></td>
+<td><p>207</p></td>
+<td><p>+43</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>real</p></th>
+<td><p>299</p></td>
+<td><p>313</p></td>
+<td><p>+14</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>agn</p></th>
+<td><p>71</p></td>
+<td><p>80</p></td>
+<td><p>+9</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>bogus</p></th>
+<td><p>338</p></td>
+<td><p>348</p></td>
+<td><p>+10</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>mover</p></th>
+<td><p>48</p></td>
+<td><p>83</p></td>
+<td><p>+35</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p><strong>Total</strong></p></th>
+<td><p><strong>920</strong></p></td>
+<td><p><strong>1031</strong></p></td>
+<td><p><strong>+111</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>All the numbers on this page come from <strong>262 bright objects drawn blind from the Rubin stream, about 30 per night on 10 nights from 2026-12-05 to 2026-12-19</strong>,
+then eyeballed. 37 of them are extragalactic. Objects I labelled <code class="docutils literal notranslate"><span class="pre">unsure</span></code> count as contaminants because I wouldn’t trigger VLT on them.</p>
+<p>On the November test set used for v0.2, v0.3 does as well as v0.2 (at 0.8: 70% purity and 88% recall, against 71% and 88%).</p>
+</section>
+<section id="what-if-i-prefer-the-old-model">
+<h3>“What if I prefer the old model?”<a class="headerlink" href="#what-if-i-prefer-the-old-model" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code> score now comes from v0.3. Every model still running is in the annotator dictionary:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">champion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.3</span></code></p></td>
+<td><p>The new model. Its <code class="docutils literal notranslate"><span class="pre">extragal</span></code> score is <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">challenger</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.3-random</span></code></p></td>
+<td><p>This one is for me… don’t worry about it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">retired</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p><strong>The previous champion, still scored, if you want to use it</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>If you prefer the previous model, you can keep filtering on it e.g:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="c1">-- WHERE block</span>
+<span class="n">JSON_EXTRACT</span><span class="p">(</span><span class="n">LVRA</span><span class="p">.</span><span class="n">classdict</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;$.retired.extragal&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span>
+</pre></div>
+</div>
+</section>
+<section id="what-s-next">
+<h3>What’s Next?<a class="headerlink" href="#what-s-next" title="Link to this heading">¶</a></h3>
+<p>New templates were deployed on 2026-12-19 so LVRA v0.4 will likely focus on seeing how performance changes
+when new areas of the sky are observed.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="v0-2-2026-12-03">
+<h2>v0.2 (2026-12-03)<a class="headerlink" href="#v0-2-2026-12-03" title="Link to this heading">¶</a></h2>
+<p>First Round of Active Retraining!</p>
+<p>At <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">&gt;</span> <span class="pre">0.9</span></code>, <strong>v0.2 shows you half as many alerts as v0.1 (21% vs 41% of the bright stream) and purity goes from 44% to 75%</strong>. You also have less AGN contamination!</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The results here are ONLY valid for alerts that have had at least one source (in any filter) brighter than 22.5 mag!</p>
+</div>
+<section id="how-is-v0-2-different">
+<h3>How is v0.2 different?<a class="headerlink" href="#how-is-v0-2-different" title="Link to this heading">¶</a></h3>
+<p>More pure  means you don’t need to eyeball as many things!</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/v0p2_purity_recall_k.png"><img alt="_images/v0p2_purity_recall_k.png" src="_images/v0p2_purity_recall_k.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Objects are ranked by score, and the top fraction is what you would eyeball. Left: how much of what you look at is extragalactic (purity). Right: how much of the extragalactic population you have found (recall). The dotted line is what a random ranking would give.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The labels are described in <a class="reference internal" href="quickstart.html#labels-and-what-they-mean"><span class="std std-ref">the Quick Start</span></a>. Worth remembering:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unsure</span></code> means “I don’t even know if this is real”. Hence why I consider them contaminants</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">real</span></code> means real but not necessarily extragalactic, so it is a contaminant too.</p></li>
+</ul>
+<figure class="align-center" id="id11">
 <a class="reference internal image-reference" href="_images/v0p2_contaminants_k.png"><img alt="_images/v0p2_contaminants_k.png" src="_images/v0p2_contaminants_k.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">What the top of the ranking is made of, at each depth. Green is what we want; everything above it is a contaminant. The x axis starts at 2% because the first few objects are too few to show a meaningful mix.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+<p><span class="caption-text">What the top of the ranking is made of, at each depth. Green is what we want; everything above it is a contaminant. The x axis starts at 2% because the first few objects are too few to show a meaningful mix.</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The main improvement with v0.2 is purity and <strong>fewer AGN contaminants</strong>.
@@ -178,13 +482,13 @@ A couple of boguses creep-up in the v0.2 contaminants but I wonder if they’re 
 I do my very best but sometimes I struggle to distinguish between an AGN and some crappy nuclear subtraction.</p>
 <p><strong>Importantly the extragalactic events more sharply stack at the top end of the queue</strong>.</p>
 </section>
-<section id="choosing-your-threshold">
-<h3>Choosing your threshold<a class="headerlink" href="#choosing-your-threshold" title="Link to this heading">¶</a></h3>
-<figure class="align-center" id="id3">
+<section id="id1">
+<h3>Choosing your threshold<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<figure class="align-center" id="id12">
 <a class="reference internal image-reference" href="_images/v0p2_thresholds.png"><img alt="_images/v0p2_thresholds.png" src="_images/v0p2_thresholds.png" style="width: 85%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">For each threshold: the bar height is how much of the stream you would see, and the colours show what it is made of.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+<p><span class="caption-text">For each threshold: the bar height is how much of the stream you would see, and the colours show what it is made of.</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>ALL THE NUMBERS!!</p>
@@ -192,8 +496,8 @@ I do my very best but sometimes I struggle to distinguish between an AGN and som
 <p class="admonition-title">Tip</p>
 <p>I would pick LVRA.classification &gt; 0.9 or 0.8.</p>
 </div>
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-text">Thresholds on <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>, out of 291 stream objects (56 extragalactic). The last four columns are object counts. No <code class="docutils literal notranslate"><span class="pre">mover</span></code> passes any threshold.</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-text">Thresholds on <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code>, out of 291 stream objects (56 extragalactic). The last four columns are object counts. No <code class="docutils literal notranslate"><span class="pre">mover</span></code> passes any threshold.</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 12.8%" />
 <col style="width: 10.6%" />
@@ -311,15 +615,15 @@ The details of how I pick them, etc… will be in the paper (coming soon).</p>
 <p>The filter I use as input takes in <strong>pretty much anything</strong>. SN, NT, ORPHAN, or UNCLEAR and has at least 2 detections.
 Numbers will vary for your specific filters.</p>
 </div>
-<figure class="align-center" id="id5">
+<figure class="align-center" id="id14">
 <a class="reference internal image-reference" href="_images/v0p2_training_labels.png"><img alt="_images/v0p2_training_labels.png" src="_images/v0p2_training_labels.png" style="width: 85%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Training labels for v0.1 (seed) and v0.2 (seed + active learning). Pie area is proportional to the number of objects.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+<p><span class="caption-text">Training labels for v0.1 (seed) and v0.2 (seed + active learning). Pie area is proportional to the number of objects.</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<table class="docutils align-default" id="id6">
-<caption><span class="caption-text">Training objects per label</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-text">Training objects per label</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 25.0%" />
@@ -369,8 +673,8 @@ Numbers will vary for your specific filters.</p>
 <p>All the numbers on this page come from <strong>291 bright objects drawn blind from the Rubin stream, about 30 per night on nights 2026-11-04 to 2026-11-13</strong>,
 then eyeballed. 56 of them are extragalactic. Objects I labelled <code class="docutils literal notranslate"><span class="pre">unsure</span></code> count as contaminants because I wouldn’t trigger VLT on them.</p>
 </section>
-<section id="what-if-i-prefer-the-old-model">
-<h3>“What if I prefer the old model?”<a class="headerlink" href="#what-if-i-prefer-the-old-model" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h3>“What if I prefer the old model?”<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">LVRA.classification</span></code> score now comes from v0.2. Every model still running is in the annotator dictionary:</p>
 <table class="docutils align-default">
 <colgroup>
@@ -405,11 +709,12 @@ then eyeballed. 56 of them are extragalactic. Objects I labelled <code class="do
 </pre></div>
 </div>
 </section>
-</section>
-<section id="what-s-next">
-<h2>What’s Next?<a class="headerlink" href="#what-s-next" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>What’s Next?<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p>A new round of retraining! I will gather more training and test data in the next 2 to 3 weeks and retrain again.</p>
 <p>Will keep doing that until improvements taper-off.</p>
+<hr class="docutils" />
+</section>
 </section>
 </section>
 
@@ -429,14 +734,23 @@ then eyeballed. 56 of them are extragalactic. Objects I labelled <code class="do
                             <p class="font-weight-bold" id="page-toc-heading">Page contents</p>
                             <ul>
 <li><a class="reference internal" href="#">LVRA User Updates</a><ul>
-<li><a class="reference internal" href="#v0-2-2026-12-03">v0.2 (2026-12-03)</a><ul>
-<li><a class="reference internal" href="#how-is-v0-2-different">How is v0.2 different?</a></li>
+<li><a class="reference internal" href="#v0-3-2026-12-22">v0.3 (2026-12-22)</a><ul>
+<li><a class="reference internal" href="#why-i-retrained-movers">Why I retrained: Movers</a></li>
+<li><a class="reference internal" href="#how-is-v0-3-different">How is v0.3 different?</a></li>
 <li><a class="reference internal" href="#choosing-your-threshold">Choosing your threshold</a></li>
-<li><a class="reference internal" href="#how-was-v0-2-trained-and-test">How was v0.2 trained and test</a></li>
+<li><a class="reference internal" href="#how-was-v0-3-trained-and-tested">How was v0.3 trained and tested</a></li>
 <li><a class="reference internal" href="#what-if-i-prefer-the-old-model">“What if I prefer the old model?”</a></li>
+<li><a class="reference internal" href="#what-s-next">What’s Next?</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#what-s-next">What’s Next?</a></li>
+<li><a class="reference internal" href="#v0-2-2026-12-03">v0.2 (2026-12-03)</a><ul>
+<li><a class="reference internal" href="#how-is-v0-2-different">How is v0.2 different?</a></li>
+<li><a class="reference internal" href="#id1">Choosing your threshold</a></li>
+<li><a class="reference internal" href="#how-was-v0-2-trained-and-test">How was v0.2 trained and test</a></li>
+<li><a class="reference internal" href="#id2">“What if I prefer the old model?”</a></li>
+<li><a class="reference internal" href="#id3">What’s Next?</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -467,7 +781,7 @@ then eyeballed. 56 of them are extragalactic. Objects I labelled <code class="do
                     &copy; Copyright 2026, Heloise F. Stevance
             </div>
             <div class="text-center text-white-50 font-italic mt-3">
-                <small>Last updated: Dec 03, 2026</small>
+                <small>Last updated: Dec 22, 2026</small>
             </div>
         </div>
     </div>
