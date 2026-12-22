@@ -22,9 +22,11 @@ Redirects
 Table of Contents
 ================== 
 
+
+
 .. toctree::
    :maxdepth: 3
-   :caption: For Users
+   :caption: User Updates
 
    quickstart
    lvra_updates
